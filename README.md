@@ -14,15 +14,28 @@ ELI = log10( M * ln2 / ((k + 1) * t) )
 
 ELI = 0 means no better than random search; ELI = 2 means each evaluation is worth 100 random samples.
 
-## Files
-
-- `eli_simulation.py`: the metric, six benchmark functions, RS/GA/PSO/DE/GWO, and all experiments, tables and figures (about 3 minutes; `--quick` for a 10-second test)
-
 ## Usage
 
 ```
-pip install numpy scipy matplotlib
+pip install numpy
 python eli_simulation.py
+```
+
+Example output (Rastrigin, D = 10, t = 500):
+
+```
+RS: best=93.38  k=1439  ELI=-0.02  p=0.513
+PSO: best=60.99  k=8  ELI=2.19  p=0.004
+```
+
+To evaluate your own algorithm:
+
+```python
+from eli_simulation import reference_sample, eli, eli_pvalue, sphere
+
+ref = reference_sample(sphere, -100, 100, dim=10)
+e, k = eli(best=1.5, t=1000, ref=ref)
+print(e, eli_pvalue(e))
 ```
 
 ## Citation
